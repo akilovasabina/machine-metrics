@@ -41,8 +41,14 @@ def metrics():
     disk = psutil.disk_usage("/")
 
     text = (
+        "# HELP machine_cpu_usage_percent CPU utilization over the last second, in percent.\n"
+        "# TYPE machine_cpu_usage_percent gauge\n"
         f"machine_cpu_usage_percent {cpu_percent}\n"
+        "# HELP machine_memory_usage_percent Percentage of system memory in use.\n"
+        "# TYPE machine_memory_usage_percent gauge\n"
         f"machine_memory_usage_percent {memory.percent}\n"
+        "# HELP machine_disk_free_bytes Free space on the root filesystem, in bytes.\n"
+        "# TYPE machine_disk_free_bytes gauge\n"
         f"machine_disk_free_bytes {disk.free}\n"
     )
     return Response(text, content_type="text/plain; version=0.0.4; charset=utf-8")
