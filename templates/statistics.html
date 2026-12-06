@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Статистика машины</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        table { border-collapse: collapse; }
+        th, td { padding: 0.5rem 0.8rem; border: 1px solid #ccc; }
+        td { text-align: right; }
+        td:first-child, td:nth-child(2) { text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>Статистика машины</h1>
+    {% if rows %}
+    <table>
+        <thead>
+            <tr>
+                <th>Период</th>
+                <th>Показатель</th>
+                <th>Замеров</th>
+                <th>Среднее</th>
+                <th>Минимум</th>
+                <th>Максимум</th>
+                <th>Станд. отклонение</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                {% for value in row %}
+                <td>{{ value }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Ожидаем первый замер. Обнови страницу через пару секунд.</p>
+    {% endif %}
+</body>
+</html>
